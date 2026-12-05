@@ -22,7 +22,40 @@
         <button aria-label="Switch the mode" id="theme-toggle"></button>
     </header>
 
-    <main></main>
+    <main>
+        <section class="dashboard" id="timer">
+            <h2>Main Timer</h2>
+            <div class="mode-buttons">
+                <button data-mode="focus">Focus</button>
+                <button data-mode="short">Short Break</button>
+                <button data-mode="long">Long Break</button>
+            </div>
+            <div class="progress-wrapper">
+                <svg viewBox="0 0 100 100">
+                    <circle class="bkg-track" cx="50" cy="50" r="25"></circle>
+                    <circle class="progress" cx="50" cy="50" r="25"></circle>
+                </svg>
+                <div id="time-display">25:00</div>
+            </div>
+            <p id="session-status">Ready to focus</p>
+            <button id="start">Start</button>
+            <button id="pause">Pause</button>
+            <button id="resume">Resume</button>
+            <button id="reset">Reset</button>
+        </section>
+        <section class="dashboard" id="sounds">
+            <h2>Background Sounds</h2>
+        </section>
+        <section class="dashboard" id="goals">
+            <h2>Daily Goals</h2>
+        </section>
+        <section class="dashboard" id="tasks">
+            <h2>Task Management</h2>
+        </section>
+        <section class="dashboard" id="stats">
+            <h2>Productivity Statistics</h2>
+        </section>
+    </main>
     
     <footer></footer>
     <script src="./js/script.js"></script>
