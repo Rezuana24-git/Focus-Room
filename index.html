@@ -83,15 +83,15 @@
                 </select>
                 <button type="submit">Set Goal</button>
             </form>
-            <div>
+            <div class="stat-row" >
                 <p>Daily target</p>
                 <span id="goal-target">0 min</span>
             </div>
-            <div>
+            <div class="stat-row" >
                 <p>Completed today</p> 
                 <span id="goal-completed">0 min</span>
             </div>
-            <div>
+            <div class="stat-row" > 
                 <p>Remaining</p> 
                 <span id="goal-remaining">0 min</span>
             </div>
@@ -103,7 +103,7 @@
         <section class="dashboard" id="tasks">
             <h2>Task Management</h2>
             <form id="task-form">
-                <label for="task">Task:</label>
+                <label for="task">Task</label>
                 <input type="text" id="task" maxlength="100" required>
                 <button type="submit">Add Task</button>
             </form>
@@ -113,15 +113,15 @@
         </section>
         <section class="dashboard" id="stats">
             <h2>Productivity Statistics</h2>
-            <div>
+            <div class="stat-row" >
                 <p>Sessions completed today</p>
                 <span id="today-completed">0</span>
             </div>
-            <div>
+            <div class="stat-row" >
                 <p>Total sessions completed (all time)</p>
                 <span id="total-completed">0</span>
             </div>
-            <div>
+            <div class="stat-row">
                 <p>Total focus time (all time)</p>
                 <span id="total-focus">0</span>
             </div>

@@ -179,3 +179,93 @@ fieldset{
 .sound-grid button.active{
     outline: 2px solid var(--text);
 }
+.label{
+    color: var(--muted);
+    font-size: 14px;
+}
+.stat-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+.stat-row span{
+    color: var(--accent);
+    font-weight: 600;
+}
+#progress-text{
+    color:var(--accent);
+    font-weight: 600;
+}
+#congra{
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 12px;
+}
+#current-sound, #current-task, #focus-minute{
+    color: var(--muted);
+    margin: 12px 0;
+}
+#task-form{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+#task{
+    flex: 1;
+    min-width: 160px;
+}
+#task-list{
+    list-style: none;
+}
+.task-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+.task-item.completed span{
+    text-decoration: line-through;
+    color: var(--muted);
+}
+#sess-history{
+    padding-left: 24px;
+    color: var(--muted);
+}
+h3{
+    margin: 16px 0 8px;
+    font-size: 16px;
+}
+@media(max-width: 768px){
+    main{
+        grid-template-columns: minmax(0,1fr);
+        padding: 16px;
+    }
+    header{
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+    } 
+    nav ul{
+        gap:14px;
+        flex-wrap: wrap;
+    }
+    .progress-wrapper{
+        width:220px;
+    }
+    #time-display{
+        font-size: 40px;
+    }
+    .sound-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+    .mode-buttons{
+        flex-wrap: wrap;
+    }
+    .mode-buttons button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+}
