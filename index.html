@@ -19,7 +19,7 @@
             </ul>
         </nav>
         <span id="current-date"></span>
-        <button aria-label="Switch the mode" id="theme-toggle"></button>
+        <button aria-label="Switch the mode" id="theme-toggle">🌓</button>
     </header>
 
     <main>
@@ -32,8 +32,8 @@
             </div>
             <div class="progress-wrapper">
                 <svg viewBox="0 0 100 100">
-                    <circle class="bkg-track" cx="50" cy="50" r="25"></circle>
-                    <circle class="progress" cx="50" cy="50" r="25"></circle>
+                    <circle class="bkg-track" cx="50" cy="50" r="42"></circle>
+                    <circle class="progress-ring" cx="50" cy="50" r="42"></circle>
                 </svg>
                 <div id="time-display">25:00</div>
             </div>
@@ -75,8 +75,8 @@
             <form id="goal-form">
                 <label for="goal-amount">Goal</label>
                 <input type="number" id="goal-amount" min="1" required>
-                <label for="goal-set">Set a goal:</label>
-                <select name="goal" id="goal-set">
+                <label for="goal-set">Unit:</label >
+                <select name="goal" id="goal-set" required>
                     <option value="">--Choose an option--</option>
                     <option value="minute">Minute</option>
                     <option value="hour">Hour</option>
@@ -114,11 +114,11 @@
         <section class="dashboard" id="stats">
             <h2>Productivity Statistics</h2>
             <div>
-                <p>Session completed today</p>
+                <p>Sessions completed today</p>
                 <span id="today-completed">0</span>
             </div>
             <div>
-                <p>Total session completed (all time)</p>
+                <p>Total sessions completed (all time)</p>
                 <span id="total-completed">0</span>
             </div>
             <div>
@@ -132,7 +132,7 @@
         </section>
     </main>
     
-    <footer></footer>
+    <footer>Focus Room - stay focused!</footer>
     <script src="./js/script.js"></script>
 </body>
 </html>
