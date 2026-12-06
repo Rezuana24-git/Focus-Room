@@ -52,7 +52,6 @@
                     <label for="long-break">Long break</label>
                     <input type="number" id="long-break" min="1" max="60" value="15" required>
                 </fieldset>
-               
                 <button type="submit">Save</button>
             </form>
         </section>
@@ -73,6 +72,33 @@
         </section>
         <section class="dashboard" id="goals">
             <h2>Daily Goals</h2>
+            <form id="goal-form">
+                <label for="goal-amount">Goal</label>
+                <input type="number" id="goal-amount" min="1" required>
+                <label for="goal-set">Set a goal:</label>
+                <select name="goal" id="goal-set">
+                    <option value="">--Choose an option--</option>
+                    <option value="minute">Minute</option>
+                    <option value="hour">Hour</option>
+                </select>
+                <button type="submit">Set Goal</button>
+            </form>
+            <div>
+                <p>Daily target</p>
+                <span id="goal-target">0 min</span>
+            </div>
+            <div>
+                <p>Completed today</p> 
+                <span id="goal-completed">0 min</span>
+            </div>
+            <div>
+                <p>Remaining</p> 
+                <span id="goal-remaining">0 min</span>
+            </div>
+            <label for="progress">Your progress:</label>
+            <progress max="100" value="0" id="progress"></progress>
+            <span id="progress-text">0%</span>
+            <p id="congra" hidden>Congratulations! </p>
         </section>
         <section class="dashboard" id="tasks">
             <h2>Task Management</h2>
