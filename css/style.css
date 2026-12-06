@@ -1,0 +1,23 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+:root{
+    --bg: #0f1020;
+    --card:#1a1b2e;
+    --text:#f2f2f7;
+    --muted:#9a9ab0;
+    --accent:#8b5cf6;
+    --border:#2e2f4a;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(0,0,0,0.3);
+    --speed: 0.3s
+}
+body{
+    font-family: system-ui,sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+}
