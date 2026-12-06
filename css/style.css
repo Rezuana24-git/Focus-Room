@@ -49,6 +49,8 @@ nav a:hover{
 #theme-toggle{
     background: none;
     border: 1px solid var(--border);
+    padding: 0;
+    margin: 0;
     border-radius: 50%;
     width: 40px;
     height: 40px;
@@ -69,6 +71,7 @@ main{
 }
 #timer{
     grid-column:1/ -1 ;
+    text-align: center;
 }
 .dashboard{
     background: var(--card);
@@ -90,4 +93,89 @@ footer{
 }
 html{
     scroll-behavior: smooth;
+}
+.progress-wrapper{
+    position: relative;
+    width: 260px;
+    margin: 0 auto 16px;
+}
+.progress-wrapper svg{
+    width: 100%;
+    transform: rotate(-90deg);
+}
+circle{
+    fill: none;
+    stroke-width:6;
+}
+.bkg-track{
+    stroke: var(--border);
+}
+.progress-ring{
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+}
+#time-display{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 48px;
+    font-weight: 700;
+}
+button{
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    margin: 4px;
+    transition: opacity var(--speed);
+}
+button:hover{
+    opacity: 0.85;
+}
+.mode-buttons{
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+.mode-buttons button{
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.mode-buttons button.active{
+    background: var(--accent);
+    color: var(--bg);
+}
+input,select{
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 4px;
+}
+input:focus , select:focus{
+    outline: none;
+    border-color: var(--accent);
+}
+fieldset{
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 24px 0 12px;
+}
+.sound-grid{
+    display: grid;
+    grid-template-columns: repeat(3 ,1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.sound-grid button.active{
+    outline: 2px solid var(--text);
 }
