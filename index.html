@@ -102,6 +102,14 @@
         </section>
         <section class="dashboard" id="tasks">
             <h2>Task Management</h2>
+            <form id="task-form">
+                <label for="task">Task:</label>
+                <input type="text" id="task" maxlength="100" required>
+                <button type="submit">Add Task</button>
+            </form>
+            <p id="current-task">No task selected</p>
+            <ul id="task-list"></ul>
+            <p id="task-pending"></p>
         </section>
         <section class="dashboard" id="stats">
             <h2>Productivity Statistics</h2>
