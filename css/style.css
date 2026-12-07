@@ -4,12 +4,12 @@
     box-sizing: border-box;
 }
 :root{
-    --bg: #18251F;
-    --card:#25372D;
-    --text:#DCE8D8;
-    --muted:#789477;
-    --accent:#A3B18A;
-    --border:#394A3E;
+   --bg : #2A1F19;
+    --card : #3A2B22;
+    --text :#FFF6EC;
+    --muted :#E0C2AE;
+    --accent : #F4A261;
+    --border :#6B4C3B;
     --radius: 16px;
     --shadow: 0 8px 24px rgba(0,0,0,0.3);
     --speed: 0.3s;
