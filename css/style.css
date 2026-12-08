@@ -10,9 +10,22 @@
     --muted :#E0C2AE;
     --accent : #F4A261;
     --border :#6B4C3B;
+    --on-accent: #2A1F19;
+    color-scheme: dark;
     --radius: 16px;
     --shadow: 0 8px 24px rgba(0,0,0,0.3);
     --speed: 0.3s;
+}
+:root[data-theme="light"]{
+    --bg: #FFF6EC;
+    --card: #FFE9D6;
+    --text: #3A2B22;
+    --muted: #7A5C48;
+    --accent: #C45A1C;
+    --border: #EBC9AE;
+    --on-accent: #FFF6EC;
+    --shadow: 0 8px 24px rgba(90, 60, 40, 0.15);
+    color-scheme: light;
 }
 body{
     font-family: system-ui,sans-serif;
@@ -20,6 +33,10 @@ body{
     color: var(--text);
     min-height: 100vh;
     line-height: 1.5;
+    transition: background var(--speed), color var(--speed);
+}
+header, .dashboard{
+    transition: background var(--speed), border-color var(--speed);
 }
 header{
     display:flex;
@@ -125,7 +142,7 @@ circle{
 }
 button{
     background: var(--accent);
-    color: var(--bg);
+    color: var(--on-accent);
     border: none;
     padding: 10px 20px;
     border-radius: var(--radius);
@@ -150,7 +167,7 @@ button:hover{
 }
 .mode-buttons button.active{
     background: var(--accent);
-    color: var(--bg);
+    color: var(--on-accent);
 }
 input,select{
     background: var(--bg);

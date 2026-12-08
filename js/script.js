@@ -47,6 +47,8 @@ const currentTaskText = document.getElementById("current-task");
 const taskList = document.getElementById("task-list");
 const taskPending = document.getElementById("task-pending");
 
+const themeToggle = document.getElementById("theme-toggle");
+
 let dailyGoal = 0;
 let todayMinutes = 0;
 let todaySessions = 0;
@@ -57,6 +59,9 @@ let trackedDate;
 
 let tasks = [];
 let currentTaskId = null;
+
+const STORAGE_KEY = "focusRoomData";
+
 
 function getTodayKey() {
     const today = new Date();
@@ -126,6 +131,7 @@ function handleSessionComplete (){
         })
         updateGoalDisplay();
         updateStatsDisplay();
+        saveData()
 
         let nextMode;
         if (focusCount % 4 === 0){
@@ -239,6 +245,7 @@ form.addEventListener("submit", (event)=>{
     }
     resetTimer()
     messageP.textContent = "Settings saved"
+    saveData();
 })
 
 const bgAudio = new Audio();
@@ -301,6 +308,7 @@ playPauseBtn.addEventListener("click", ()=>{
 })
 volumeSlider.addEventListener("input", ()=>{
     bgAudio.volume = Number(volumeSlider.value)/ 100
+     saveData();
 })
 
 function formatMinutes(mins){
@@ -360,6 +368,7 @@ goalForm.addEventListener("submit", (e)=>{
     dailyGoal = minutes;
     updateGoalDisplay()
     goalMessage.textContent = "Goal set";
+     saveData();
 })
 function updateCurrentDate() {
     currentDate.textContent = new Date().toLocaleDateString(undefined, {
@@ -381,6 +390,7 @@ function checkDateChange() {
         updateStatsDisplay();
         updateCurrentDate();
     }
+     saveData();
 }
 
 function updateStatsDisplay() {
@@ -446,6 +456,7 @@ function renderTasks() {
 
     const current = tasks.find((task) => task.id === currentTaskId);
     currentTaskText.textContent = current ? `Working on: ${current.text}` : "No task selected";
+    saveData();
 }
 
 function toggleTask(id) {
@@ -485,6 +496,128 @@ taskForm.addEventListener("submit", (event) => {
     renderTasks();
 });
 
+function saveData() {
+    const data = {
+        settings: settings,
+        volume: Number(volumeSlider.value),
+        dailyGoal: dailyGoal,
+        todayMinutes: todayMinutes,
+        todaySessions: todaySessions,
+        totalSessions: totalSessions,
+        totalMinutes: totalMinutes,
+        sessionHistory: sessionHistory.slice(-200),
+        trackedDate: trackedDate,
+        focusCount: focusCount,
+        tasks: tasks,
+        currentTaskId: currentTaskId
+    };
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (err) {
+        console.log("Could not save data:", err);
+    }
+}
+
+function toNumber(value, fallback) {
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : fallback;
+}
+
+function loadData() {
+    let saved = null;
+    try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    } catch (err) {
+        saved = null;
+    }
+    if (!saved || typeof saved !== "object") {
+        return;
+    }
+
+    const s = saved.settings || {};
+    if (Number.isInteger(s.focus) && s.focus >= 1 && s.focus <= 120) {
+        settings.focus = s.focus;
+    }
+    if (Number.isInteger(s.short) && s.short >= 1 && s.short <= 60) {
+        settings.short = s.short;
+    }
+    if (Number.isInteger(s.long) && s.long >= 1 && s.long <= 60) {
+        settings.long = s.long;
+    }
+
+    const vol = Number(saved.volume);
+    if (Number.isFinite(vol) && vol >= 0 && vol <= 100) {
+        volumeSlider.value = vol;
+        bgAudio.volume = vol / 100;
+    }
+
+    dailyGoal = toNumber(saved.dailyGoal, 0);
+    todayMinutes = toNumber(saved.todayMinutes, 0);
+    todaySessions = toNumber(saved.todaySessions, 0);
+    totalSessions = toNumber(saved.totalSessions, 0);
+    totalMinutes = toNumber(saved.totalMinutes, 0);
+    focusCount = toNumber(saved.focusCount, 0);
+
+    if (Array.isArray(saved.sessionHistory)) {
+        sessionHistory = saved.sessionHistory.filter((item) =>
+            item &&
+            typeof item.date === "string" &&
+            typeof item.time === "string" &&
+            Number.isFinite(item.minutes)
+        );
+    }
+
+    if (Array.isArray(saved.tasks)) {
+        tasks = saved.tasks
+            .filter((task) => task && typeof task.text === "string" && typeof task.id === "number")
+            .map((task) => ({ id: task.id, text: task.text, completed: task.completed === true }));
+    }
+
+    if (typeof saved.trackedDate === "string") {
+        trackedDate = saved.trackedDate;
+    }
+    currentTaskId = tasks.some((t) => t.id === saved.currentTaskId) ? saved.currentTaskId : null;
+}
+
+function fillSettingsInputs() {
+    focusInput.value = settings.focus;
+    shortBreak.value = settings.short;
+    longBreak.value = settings.long;
+}
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+}
+
+function loadTheme() {
+    let saved = null;
+    try {
+        saved = localStorage.getItem("focusRoomTheme");
+    } catch (err) {
+        saved = null;
+    }
+    applyTheme(saved === "light" ? "light" : "dark");
+}
+
+themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+        localStorage.setItem("focusRoomTheme", next);
+    } catch (err) {
+        console.log("Could not save theme:", err);
+    }
+});
+loadTheme()
+
+loadData();
+fillSettingsInputs();
+checkDateChange();
 updateCurrentDate();
 setMode("focus");
 updateGoalDisplay();
@@ -492,5 +625,4 @@ updateStatsDisplay();
 renderTasks();
 
 setInterval(checkDateChange, 60000);
-
 
