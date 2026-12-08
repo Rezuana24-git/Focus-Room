@@ -87,6 +87,7 @@ let currentMode = "focus";
 let timeLeft = settings.focus * 60;
 let totalTime = settings.focus * 60;
 let timerId = null;
+let endTime = 0;
 const radius = Number(circle.getAttribute("r"));
 const circumference = 2 * Math.PI * radius;
 
@@ -148,7 +149,7 @@ function handleSessionComplete (){
     }
 }
 function tick(){
-    timeLeft--;
+    timeLeft = Math.max(0, Math.round((endTime - Date.now()) / 1000));
     updateDisplay()
     if (timeLeft <= 0){
         clearInterval(timerId)
@@ -179,6 +180,7 @@ function updateButtons (state){
 }
 function startTimer(){
     if (timerId !== null){
+        endTime = Date.now() + timeLeft * 1000;
         return;
     }
     timerId = setInterval(()=> tick(),1000)
