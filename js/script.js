@@ -1,3 +1,5 @@
+const notificationSound = new Audio("assets/sounds/notification.mp3")
+
 const time = document.getElementById("time-display");
 const sessionStatus = document.getElementById("session-status");
 const start = document.getElementById("start");
@@ -37,14 +39,35 @@ function updateDisplay(){
     time.textContent = `${min}:${sec}`
     updateRing()
 }
+let focusCount = 0;
 
+function handleSessionComplete (){
+    notificationSound.play().catch((err)=> console.log(err))
+    const finishedMode = currentMode
+    if (finishedMode === "focus"){
+        focusCount++;
+        let nextMode;
+        if (focusCount % 4 === 0){
+          nextMode = "long"
+        }
+        else {
+            nextMode = "short"
+        }
+        setMode(nextMode)  
+        startTimer()
+    }
+    else{
+        setMode("focus")
+    }
+}
+// step 23 record the completed session here
 function tick(){
     timeLeft--;
     updateDisplay()
     if (timeLeft <= 0){
         clearInterval(timerId)
         timerId = null
-        console.log("session finished")
+        handleSessionComplete()
     }
 }
 
@@ -119,3 +142,5 @@ modeButtons.forEach((btn)=>{
     btn.addEventListener("click", ()=> setMode(btn.dataset.mode) )
 })
 setMode("focus");
+
+
