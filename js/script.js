@@ -180,9 +180,9 @@ function updateButtons (state){
 }
 function startTimer(){
     if (timerId !== null){
-        endTime = Date.now() + timeLeft * 1000;
         return;
     }
+    endTime = Date.now() + timeLeft * 1000;
     timerId = setInterval(()=> tick(),1000)
     if (currentMode === "focus"){
         sessionStatus.textContent = "Focusing..."
@@ -191,7 +191,7 @@ function startTimer(){
         sessionStatus.textContent = "Break time"
     }
     updateButtons("running")
-    }
+}
 function pauseTimer (){
     clearInterval(timerId);
     timerId = null;

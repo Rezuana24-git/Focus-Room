@@ -1,7 +1,8 @@
 # Focus Room
 
 A productivity web app that helps you focus using the Pomodoro technique, relaxing background sounds, daily goals, task management, and session tracking. Built with HTML5, CSS3, and vanilla JavaScript. It needs no backend: all data is saved in your browser with Local Storage.
-
+## Live Demo
+[view focus Room web app]()
 ## Features
 - Pomodoro timer with focus, short break, and long break modes
 - Circular progress ring, notification sound, and automatic break switching
@@ -31,7 +32,7 @@ HTML5, CSS3 (Flexbox, Grid, custom properties), and vanilla JavaScript.
 Settings, goals, statistics, history, tasks, and theme are saved in your browser's Local Storage, so they remain after refreshing or closing the page. Clearing your browser data removes them.
 
 ## Credits
-Sound files: [a royalty-free site such as Pixabay and Freesound.]
+Sound files:A royalty-free site such as Pixabay and Freesound.
 
 ## Author
 [Meseret](https://github.com/Rezuana24-git)
