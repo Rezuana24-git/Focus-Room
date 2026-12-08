@@ -10,6 +10,12 @@ const reset = document.getElementById("reset");
 const circle = document.querySelector(".progress-ring");
 const modeButtons = document.querySelectorAll(".mode-buttons button");
 
+const form = document.getElementById("settings-form")
+const focusInput = document.getElementById("focusin")
+const shortBreak = document.getElementById("short-break")
+const longBreak = document.getElementById("long-break")
+const messageP = document.getElementById("settings-message")
+
 let settings = {
     focus: 25,
     short: 5,
@@ -141,6 +147,26 @@ function setMode(mode){
 modeButtons.forEach((btn)=>{
     btn.addEventListener("click", ()=> setMode(btn.dataset.mode) )
 })
+form.addEventListener("submit", (event)=>{
+    event.preventDefault()
+    let f = Number(focusInput.value)
+    let s = Number(shortBreak.value)
+    let l = Number(longBreak.value)
+    if (!Number.isInteger(f)|| f<1 || f>120 ||
+        !Number.isInteger(s)|| s<1 || s> 60||
+        !Number.isInteger(l)|| l<1 || l> 60 ){
+            messageP.textContent ="Enter whole minutes: focus 1-120, breaks 1-60";
+            return;
+        }
+    else{
+        settings.focus = f;
+        settings.short= s;
+        settings.long= l;
+    }
+    resetTimer()
+    messageP.textContent = "Settings saved"})
+
+
 setMode("focus");
 
 

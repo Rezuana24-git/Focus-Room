@@ -45,14 +45,15 @@
             <form id="settings-form">
                 <fieldset>
                     <legend>Timer Duration</legend>
-                    <label for="focus">Focus</label>
-                    <input type="number" id="focus" min="1" max="120" value="25" required>
+                    <label for="focusin">Focus</label>
+                    <input type="number" id="focusin" min="1" max="120" value="25" required>
                     <label for="short-break">Short break</label>
                     <input type="number" id="short-break" min="1" max="60" value="5" required>
                     <label for="long-break">Long break</label>
                     <input type="number" id="long-break" min="1" max="60" value="15" required>
                 </fieldset>
                 <button type="submit">Save</button>
+                <p id="settings-message"></p>
             </form>
         </section>
         <section class="dashboard" id="sounds">
