@@ -16,11 +16,20 @@ const shortBreak = document.getElementById("short-break")
 const longBreak = document.getElementById("long-break")
 const messageP = document.getElementById("settings-message")
 
+const btnSound = document.querySelectorAll(".sound-grid button")
+const soundCurrent = document.getElementById("current-sound")
+const playPauseBtn = document.getElementById("play-pause")
+const volumeSlider = document.getElementById("volume")
+
+let currentLabel = "";
+
+
 let settings = {
     focus: 25,
     short: 5,
     long: 15
 }
+
 
 let currentMode = "focus";
 let timeLeft = settings.focus * 60;
@@ -164,9 +173,70 @@ form.addEventListener("submit", (event)=>{
         settings.long= l;
     }
     resetTimer()
-    messageP.textContent = "Settings saved"})
+    messageP.textContent = "Settings saved"
+})
 
+const bgAudio = new Audio();
+bgAudio.loop = true;
+bgAudio.volume = volumeSlider.value / 100;
+let currentSound = null;
+playPauseBtn.textContent= "Play"
+const soundFiles = {
+    rain: "assets/sounds/rain.mp3",
+    forest: "assets/sounds/forest.mp3",
+    ocean: "assets/sounds/ocean.mp3",
+    fireplace: "assets/sounds/fireplace.mp3",
+    noise: "assets/sounds/white-noise.mp3",
+    coffee: "assets/sounds/coffee-shop.mp3"
+};
 
+function selectSound(name, label) {
+    currentSound = name;
+    currentLabel= label;
+    bgAudio.src = soundFiles[name];
+    bgAudio.play()
+        .then(() => {
+            soundCurrent.textContent = `Now playing: ${label}`;
+            playPauseBtn.textContent = "Pause";
+        })
+        .catch(() => {
+            soundCurrent.textContent = "Could not load this sound";
+        });
+
+    btnSound.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sound === currentSound); 
+    });
+}
+btnSound.forEach((button)=>{
+    button.addEventListener("click", ()=>{
+        selectSound(button.dataset.sound,button.textContent);
+    })
+})
+
+playPauseBtn.addEventListener("click", ()=>{
+    if(currentSound === null){
+        soundCurrent.textContent = "Select a sound first"
+        return;
+    }
+    if (bgAudio.paused === true){
+       bgAudio.play()
+        .then(() => {
+            soundCurrent.textContent = `Now playing: ${currentLabel}`;
+            playPauseBtn.textContent = "Pause";
+        })
+        .catch(() => {
+            soundCurrent.textContent = "Could not load this sound";
+        });
+    }
+    else{
+        bgAudio.pause()
+        playPauseBtn.textContent = "Play";
+        soundCurrent.textContent = `Paused: ${currentLabel}`
+    }
+})
+volumeSlider.addEventListener("input", ()=>{
+    bgAudio.volume = Number(volumeSlider.value)/ 100
+})
 setMode("focus");
 
 
