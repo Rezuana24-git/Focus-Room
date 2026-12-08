@@ -41,6 +41,12 @@ const sessHistory = document.getElementById("sess-history");
 const stateMessage = document.getElementById("state-message");
 const currentDate = document.getElementById("current-date");
 
+const taskForm = document.getElementById("task-form");
+const taskInput = document.getElementById("task");
+const currentTaskText = document.getElementById("current-task");
+const taskList = document.getElementById("task-list");
+const taskPending = document.getElementById("task-pending");
+
 let dailyGoal = 0;
 let todayMinutes = 0;
 let todaySessions = 0;
@@ -48,6 +54,9 @@ let totalSessions = 0
 let totalMinutes = 0;
 let sessionHistory = [];
 let trackedDate;
+
+let tasks = [];
+let currentTaskId = null;
 
 function getTodayKey() {
     const today = new Date();
@@ -394,10 +403,93 @@ function updateStatsDisplay() {
     });
     stateMessage.hidden = todayHistory.length > 0;
 }
+function renderTasks() {
+    taskList.innerHTML = "";
+
+    tasks.forEach((task) => {
+        const li = document.createElement("li");
+        li.className = "task-item";
+        if (task.completed) {
+            li.classList.add("completed");
+        }
+        if (task.id === currentTaskId) {
+            li.classList.add("current");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.setAttribute("aria-label", `Mark "${task.text}" as completed`);
+        checkbox.addEventListener("change", () => toggleTask(task.id));
+
+        const text = document.createElement("span");
+        text.textContent = task.text;
+
+        const selectBtn = document.createElement("button");
+        selectBtn.type = "button";
+        selectBtn.textContent = task.id === currentTaskId ? "Working" : "Work on";
+        selectBtn.disabled = task.completed;
+        selectBtn.addEventListener("click", () => selectTask(task.id));
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => deleteTask(task.id));
+
+        li.append(checkbox, text, selectBtn, deleteBtn);
+        taskList.appendChild(li);
+    });
+
+    const pending = tasks.filter((task) => !task.completed).length;
+    taskPending.textContent = pending === 1 ? "1 task pending" : `${pending} tasks pending`;
+
+    const current = tasks.find((task) => task.id === currentTaskId);
+    currentTaskText.textContent = current ? `Working on: ${current.text}` : "No task selected";
+}
+
+function toggleTask(id) {
+    const task = tasks.find((t) => t.id === id);
+    if (!task) {
+        return;
+    }
+    task.completed = !task.completed;
+    if (task.completed && currentTaskId === id) {
+        currentTaskId = null;
+    }
+    renderTasks();
+}
+
+function selectTask(id) {
+    currentTaskId = id;
+    renderTasks();
+}
+
+function deleteTask(id) {
+    tasks = tasks.filter((t) => t.id !== id);
+    if (currentTaskId === id) {
+        currentTaskId = null;
+    }
+    renderTasks();
+}
+
+taskForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = taskInput.value.trim();
+    if (text === "") {
+        taskInput.value = "";
+        return;
+    }
+    tasks.push({ id: Date.now(), text: text, completed: false });
+    taskInput.value = "";
+    renderTasks();
+});
+
 updateCurrentDate();
 setMode("focus");
 updateGoalDisplay();
 updateStatsDisplay();
+renderTasks();
 
 setInterval(checkDateChange, 60000);
 

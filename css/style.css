@@ -230,13 +230,35 @@ progress{
     align-items: center;
     gap: 8px;
     padding: 8px 0;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--border);
+}
+.task-item span{
+    flex: 1;
+    word-break: break-word;
+}
+.task-item input[type="checkbox"]{
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--accent);
+}
+.task-item .delete-btn{
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+.task-item button:disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 .task-item.completed span{
     text-decoration: line-through;
     color: var(--muted);
 }
 .task-item.current{
+    border-left: 3px solid var(--accent);
     padding-left: 8px;
 }
 #sess-history{
