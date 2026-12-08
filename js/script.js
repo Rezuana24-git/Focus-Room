@@ -21,8 +21,20 @@ const soundCurrent = document.getElementById("current-sound")
 const playPauseBtn = document.getElementById("play-pause")
 const volumeSlider = document.getElementById("volume")
 
-let currentLabel = "";
+const goalForm = document.getElementById("goal-form");
+const goalSet = document.getElementById("goal-set");
+const goalTarget = document.getElementById("goal-target")
+const goalAmount = document.getElementById("goal-amount")
+const goalComplete = document.getElementById("goal-completed")
+const goalRemain = document.getElementById("goal-remaining")
+const progress = document.getElementById("progress")
+const progressText = document.getElementById("progress-text");
+const congra = document.getElementById("congra");
+const goalMessage = document.getElementById("goal-message");
+let dailyGoal = 0;
+let todayMinutes = 0;
 
+let currentLabel = "";
 
 let settings = {
     focus: 25,
@@ -59,8 +71,12 @@ let focusCount = 0;
 function handleSessionComplete (){
     notificationSound.play().catch((err)=> console.log(err))
     const finishedMode = currentMode
+    const finishedMinutes = totalTime/60
     if (finishedMode === "focus"){
         focusCount++;
+        todayMinutes+= finishedMinutes;
+        updateGoalDisplay()
+
         let nextMode;
         if (focusCount % 4 === 0){
           nextMode = "long"
@@ -237,6 +253,67 @@ playPauseBtn.addEventListener("click", ()=>{
 volumeSlider.addEventListener("input", ()=>{
     bgAudio.volume = Number(volumeSlider.value)/ 100
 })
+
+function formatMinutes(mins){
+    if (mins < 60){
+        return `${Math.round(mins)} min`;
+    }
+    else{
+        return `${Math.floor(mins/60)}h ${Math.round(mins%60)}m`
+    }
+}
+function updateGoalDisplay (){
+    if (dailyGoal === 0){
+        goalTarget.textContent = "Not set"
+    }
+    else{
+        goalTarget.textContent= formatMinutes(dailyGoal)
+    }
+    goalComplete.textContent = formatMinutes(todayMinutes)
+    let remaining;
+    remaining = Math.max(0,dailyGoal -todayMinutes)
+    goalRemain.textContent = formatMinutes(remaining)
+    let percent;
+    if (dailyGoal === 0){
+        percent=0;
+    }
+    else{
+        percent = Math.min(100,Math.round(todayMinutes/dailyGoal * 100));
+    }
+    progress.value= percent;
+    progressText.textContent = `${percent}%`;
+    if (dailyGoal > 0 && todayMinutes >= dailyGoal){
+        congra.hidden =false;
+    }
+    else{
+        congra.hidden = true;
+    }
+}
+goalForm.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const amount = Number(goalAmount.value);
+    const unit =goalSet.value;
+    if (!Number.isFinite(amount)|| amount<= 0|| (unit !== "minute" && unit !== "hour")){
+        goalMessage.textContent = "Enter a valid amount and unit";
+        return;
+    }
+    let minutes;
+    if (unit === "hour"){
+        minutes = Math.round(amount * 60);
+    }
+    else{
+        minutes = Math.round(amount)
+    }
+    if (minutes < 1 || minutes > 1440) {
+        goalMessage.textContent = "Goal must be between 1 and 1440 minutes (24 hours).";
+        return;
+    }
+    dailyGoal = minutes;
+    updateGoalDisplay()
+    goalMessage.textContent = "Goal set";
+})
+
 setMode("focus");
+updateGoalDisplay()
 
 
