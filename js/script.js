@@ -31,8 +31,34 @@ const progress = document.getElementById("progress")
 const progressText = document.getElementById("progress-text");
 const congra = document.getElementById("congra");
 const goalMessage = document.getElementById("goal-message");
+
+const todayCompleted = document.getElementById("today-completed");
+const totalCompleted = document.getElementById("total-completed");
+const totalFocus = document.getElementById("total-focus");
+const focusMinute = document.getElementById("focus-minute");
+
+const sessHistory = document.getElementById("sess-history");
+const stateMessage = document.getElementById("state-message");
+const currentDate = document.getElementById("current-date");
+
 let dailyGoal = 0;
 let todayMinutes = 0;
+let todaySessions = 0;
+let totalSessions = 0
+let totalMinutes = 0;
+let sessionHistory = [];
+let trackedDate;
+
+function getTodayKey() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+trackedDate = getTodayKey();
 
 let currentLabel = "";
 
@@ -69,13 +95,28 @@ function updateDisplay(){
 let focusCount = 0;
 
 function handleSessionComplete (){
+    checkDateChange();
     notificationSound.play().catch((err)=> console.log(err))
     const finishedMode = currentMode
     const finishedMinutes = totalTime/60
     if (finishedMode === "focus"){
         focusCount++;
         todayMinutes+= finishedMinutes;
-        updateGoalDisplay()
+        todaySessions++;
+
+        totalSessions++;
+        totalMinutes += finishedMinutes;
+
+        sessionHistory.push({
+            date: trackedDate,
+            time: new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            }),
+            minutes: finishedMinutes
+        })
+        updateGoalDisplay();
+        updateStatsDisplay();
 
         let nextMode;
         if (focusCount % 4 === 0){
@@ -91,7 +132,6 @@ function handleSessionComplete (){
         setMode("focus")
     }
 }
-// step 23 record the completed session here
 function tick(){
     timeLeft--;
     updateDisplay()
@@ -312,8 +352,53 @@ goalForm.addEventListener("submit", (e)=>{
     updateGoalDisplay()
     goalMessage.textContent = "Goal set";
 })
+function updateCurrentDate() {
+    currentDate.textContent = new Date().toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+    });
+}
+function checkDateChange() {
+    const newDate = getTodayKey();
 
+    if (newDate !== trackedDate) {
+        trackedDate = newDate;
+
+        todayMinutes = 0;
+        todaySessions = 0;
+
+        updateGoalDisplay();
+        updateStatsDisplay();
+        updateCurrentDate();
+    }
+}
+
+function updateStatsDisplay() {
+    todayCompleted.textContent = todaySessions;
+    totalCompleted.textContent = totalSessions;
+    totalFocus.textContent = formatMinutes(totalMinutes);
+    focusMinute.textContent = `${formatMinutes(todayMinutes)} focused today`;
+
+    sessHistory.innerHTML = "";
+    const todayHistory = sessionHistory
+        .filter(session => session.date === trackedDate)
+        .slice()
+        .reverse();
+    todayHistory.forEach(session => {
+        const li = document.createElement("li");
+
+        li.textContent = `${session.time} - ${session.minutes} min`;
+
+        sessHistory.appendChild(li);
+    });
+    stateMessage.hidden = todayHistory.length > 0;
+}
+updateCurrentDate();
 setMode("focus");
-updateGoalDisplay()
+updateGoalDisplay();
+updateStatsDisplay();
+
+setInterval(checkDateChange, 60000);
 
 
